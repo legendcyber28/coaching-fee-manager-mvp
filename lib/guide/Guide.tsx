@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { createAvatar, type AvatarHandle } from '@bible-strong/avatar-react'
 import limeBlob from './lime-blob.avatar.json'
 import './guide.css'
@@ -25,7 +26,14 @@ export function Guide({ screen, steps }: { screen: string; steps: GuideSteps }) 
     return false // voice defaults OFF until the visitor turns it on
   })
   const [open, setOpen] = useState(true)
+  const [host, setHost] = useState<Element | null>(null)
   const avatar = useRef<AvatarHandle>(null)
+
+  // Render in-flow at the end of the main content so the guide reserves its
+  // own space and never covers page text or controls.
+  useEffect(() => {
+    setHost(document.querySelector('.main .content') || document.querySelector('.content'))
+  }, [])
   const voiceRef = useRef(voice); voiceRef.current = voice
 
   const play = (src?: string) => {
@@ -65,8 +73,8 @@ export function Guide({ screen, steps }: { screen: string; steps: GuideSteps }) 
     if (!next) stopClip(); else play(step?.audio)
   }
 
-  if (!step) return null
-  return (
+  if (!step || !host) return null
+  return createPortal(
     <div className="gd-root" role="complementary" aria-label="Guide">
       <button className="gd-mascot" aria-label="Show guide tip" onClick={() => { setOpen(true); avatar.current?.poke('bounce', 1); play(step.audio) }}>
         <LimeBlob ref={avatar} state="idle" size={64} />
@@ -80,6 +88,7 @@ export function Guide({ screen, steps }: { screen: string; steps: GuideSteps }) 
         )}
         <button className="gd-voice" aria-pressed={voice} onClick={toggleVoice}>{voice ? 'Voice on' : 'Voice off'}</button>
       </div>
-    </div>
+    </div>,
+    host
   )
 }
