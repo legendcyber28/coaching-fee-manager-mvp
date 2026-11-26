@@ -9,6 +9,7 @@
     "test": "node --experimental-strip-types --test tests/core.test.mjs tests/import.test.mjs tests/billing.test.mjs tests/db-concurrency.test.mjs tests/admin.test.mjs tests/admin-console.test.mjs tests/admin-payment-pure.test.mjs tests/readable.test.mjs tests/deletion-cleanup.test.mjs tests/backup-sync.test.mjs tests/attendance-batch.test.mjs tests/oauth-refresh.test.mjs tests/customer-fixes.test.mjs tests/store-contract.test.mjs"
   },
   "dependencies": {
+    "@bible-strong/avatar-react": "^1.2.1",
     "jspdf": "^4.2.1",
     "next": "^15.5.26",
     "postgres": "^3.4.9",
