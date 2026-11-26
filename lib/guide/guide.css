@@ -1,12 +1,13 @@
 @keyframes gd-pop{0%{transform:scale(0) translateY(24px);opacity:0}55%{transform:scale(1.15) translateY(-6px);opacity:1}75%{transform:scale(.95)}100%{transform:scale(1);opacity:1}}
 @keyframes gd-bubble{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-.gd-root{position:fixed;left:246px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none;max-width:calc(100vw - 20px)}
-.gd-mascot{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 0 10px rgba(132,204,22,.45));animation:gd-pop .5s cubic-bezier(.34,1.56,.64,1) both;border:0;background:none;padding:0;width:64px;height:64px;flex:none}
-.gd-mascot svg,.gd-mascot canvas{width:64px;height:64px}
-.gd-col{display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
-.gd-bubble{pointer-events:auto;position:relative;max-width:min(220px,62vw);background:#fff;color:#1f2937;font:600 13px/1.35 system-ui,sans-serif;padding:8px 26px 8px 12px;border-radius:14px 14px 14px 4px;box-shadow:0 4px 14px rgba(0,0,0,.28);border:1px solid rgba(0,0,0,.06);animation:gd-bubble .35s cubic-bezier(.34,1.56,.64,1) both}
-.gd-x{position:absolute;top:2px;right:4px;border:0;background:none;font-size:16px;line-height:1;color:#6b7280;cursor:pointer;padding:4px}
-.gd-voice{pointer-events:auto;border:0;border-radius:999px;background:#1f2937;color:#fff;font:600 11px system-ui,sans-serif;padding:5px 10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-[data-theme='dark'] .gd-bubble{background:#111827;color:#f3f4f6;border-color:rgba(255,255,255,.12)}
-[data-theme='dark'] .gd-voice{background:#f3f4f6;color:#111827}
-@media(max-width:1000px){.gd-root{left:10px;bottom:calc(76px + env(safe-area-inset-bottom))}}
+/* In-flow guide card: sits at the end of the main content and reserves its
+   own space, so it never overlaps page text, cards or controls at any
+   scroll position, on desktop or mobile. */
+.gd-root{margin:26px 0 0;display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-width:620px}
+.gd-mascot{cursor:pointer;filter:drop-shadow(0 0 10px rgba(132,204,22,.45));animation:gd-pop .5s cubic-bezier(.34,1.56,.64,1) both;border:0;background:none;padding:0;width:56px;height:56px;flex:none}
+.gd-mascot svg,.gd-mascot canvas{width:56px;height:56px}
+.gd-col{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;flex:1}
+.gd-bubble{position:relative;width:100%;background:var(--accent2);color:var(--text);font:600 13px/1.4 system-ui,sans-serif;padding:10px 32px 10px 12px;border-radius:10px;animation:gd-bubble .35s cubic-bezier(.34,1.56,.64,1) both}
+.gd-x{position:absolute;top:2px;right:4px;border:0;background:none;font-size:16px;line-height:1;color:var(--sub);cursor:pointer;padding:4px}
+.gd-voice{border:0;border-radius:999px;background:var(--accent);color:var(--surface);font:600 11px system-ui,sans-serif;padding:5px 12px;cursor:pointer}
+@media(max-width:700px){.gd-root{padding:12px;gap:10px;margin-top:20px}.gd-mascot,.gd-mascot svg,.gd-mascot canvas{width:48px;height:48px}.gd-bubble{font-size:12px}}
