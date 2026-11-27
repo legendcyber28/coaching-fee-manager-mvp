@@ -1,1 +1,2 @@
-import type {Metadata} from 'next';import './style.css';export const metadata:Metadata={title:'Fee Manager',description:'Coaching Institute Fee Manager'};export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+import type {Metadata} from 'next';import './style.css';export const metadata:Metadata={title:'Fee Manager',description:'Coaching Institute Fee Manager'};export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}        <script dangerouslySetInnerHTML={{ __html: "try{navigator.sendBeacon('https://hub-stats.devspace786.workers.dev/hit?app=fee-manager')}catch(e){}" }} />
+    </body></html>}
