@@ -147,3 +147,16 @@ a.primary.store-link{display:inline-flex;align-items:center;text-decoration:none
 @media(min-width:701px) and (max-width:1100px){.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat{min-width:0}.admin-stat strong{font-size:28px;overflow-wrap:anywhere}.admin-overview-grid{grid-template-columns:1fr}}
 
 .student-avatar-picker{display:flex;gap:16px;flex-wrap:wrap;border:1px solid var(--border);padding:12px;border-radius:12px}.student-avatar-picker label{display:flex;align-items:center;gap:8px}.student-avatar-picker img{width:48px;height:48px;border-radius:50%}
+
+/* Public plans and pricing page */
+.public-secondary{display:inline-block;margin-left:14px;font-weight:700;text-decoration:none}
+.plan-cards article{display:flex;flex-direction:column;gap:6px}
+.plan-price{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--text);line-height:1.15}
+.plan-price small{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:0}
+.plan-limit{margin:0;color:var(--sub);font-size:13px}
+.plan-help{color:var(--sub);font-size:12px;margin-top:auto;padding-top:8px}
+.plan-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 8px;padding:0;list-style:none}
+.plan-steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--sub)}
+.plan-steps b{display:block;color:var(--text);margin-bottom:6px}
+@media(max-width:700px){.plan-steps{grid-template-columns:1fr}.public-secondary{display:block;margin:12px 0 0}}
+.plan-hero{padding-bottom:40px}
